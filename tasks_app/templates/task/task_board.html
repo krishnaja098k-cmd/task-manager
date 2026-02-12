@@ -1,0 +1,80 @@
+{% extends 'task/base.html' %}
+{% block content %}
+<h2>Board View: {{ project.name }}</h2>
+<a href="{% url 'home' %}" class="btn btn-secondary mb-3">Back to Projects</a>
+
+<div class="row">
+    <!-- TODO Column -->
+    <div class="col-md-4">
+        <h4>Todo</h4>
+        <div class="list-group">
+            {% for task in todo_tasks %}
+            <div class="list-group-item mb-2">
+                <strong>{{ task.title }}</strong><br>
+                {{ task.description|default:"-" }}<br>
+                <small>Priority: {{ task.priority|default:"-" }}</small><br>
+                <!-- Move task dropdown -->
+                <form method="post" action="{% url 'task_update_status' project.id task.id %}">
+                    {% csrf_token %}
+                    <select name="status" class="form-select form-select-sm mt-1" onchange="this.form.submit()">
+                        <option value="todo" selected>Todo</option>
+                        <option value="in_progress" {% if task.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                        <option value="done" {% if task.status == 'done' %}selected{% endif %}>Done</option>
+                    </select>
+                </form>
+            </div>
+            {% empty %}
+            <p>No tasks</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- In Progress Column -->
+    <div class="col-md-4">
+        <h4>In Progress</h4>
+        <div class="list-group">
+            {% for task in in_progress_tasks %}
+            <div class="list-group-item mb-2">
+                <strong>{{ task.title }}</strong><br>
+                {{ task.description|default:"-" }}<br>
+                <small>Priority: {{ task.priority|default:"-" }}</small><br>
+                <form method="post" action="{% url 'task_update_status' project.id task.id %}">
+                    {% csrf_token %}
+                    <select name="status" class="form-select form-select-sm mt-1" onchange="this.form.submit()">
+                        <option value="todo" {% if task.status == 'todo' %}selected{% endif %}>Todo</option>
+                        <option value="in_progress" selected>In Progress</option>
+                        <option value="done" {% if task.status == 'done' %}selected{% endif %}>Done</option>
+                    </select>
+                </form>
+            </div>
+            {% empty %}
+            <p>No tasks</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Done Column -->
+    <div class="col-md-4">
+        <h4>Done</h4>
+        <div class="list-group">
+            {% for task in done_tasks %}
+            <div class="list-group-item mb-2">
+                <strong>{{ task.title }}</strong><br>
+                {{ task.description|default:"-" }}<br>
+                <small>Priority: {{ task.priority|default:"-" }}</small><br>
+                <form method="post" action="{% url 'task_update_status' project.id task.id %}">
+                    {% csrf_token %}
+                    <select name="status" class="form-select form-select-sm mt-1" onchange="this.form.submit()">
+                        <option value="todo" {% if task.status == 'todo' %}selected{% endif %}>Todo</option>
+                        <option value="in_progress" {% if task.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                        <option value="done" selected>Done</option>
+                    </select>
+                </form>
+            </div>
+            {% empty %}
+            <p>No tasks</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

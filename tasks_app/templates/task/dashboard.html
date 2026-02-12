@@ -1,0 +1,26 @@
+{% extends 'task/base.html' %}
+
+{% block content %}
+<h2>Welcome, {{ user.username }}!</h2>
+
+{% if error %}
+<p style="color:red">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+    <div>
+        <label>Project Name:</label>
+        <input type="text" name="name" placeholder="Enter project name" required>
+    </div>
+    <div>
+        <label>Description:</label>
+        <textarea name="description" placeholder="Enter project description"></textarea>
+    </div>
+    <button type="submit">Create Project</button>
+</form>
+
+<p><a href="{% url 'project_list' %}">View My Projects</a></p>
+{% endblock %}
+
+

@@ -1,0 +1,12 @@
+{% extends 'task/base.html' %}
+{% block content %}
+<h2>Edit Project</h2>
+<form method="post">
+    {% csrf_token %}
+    <label>Name:</label>
+    <input type="text" name="name" value="{{ project.name }}" required><br>
+    <label>Description:</label>
+    <textarea name="description">{{ project.description }}</textarea><br>
+    <button type="submit">Save Changes</button>
+</form>
+{% endblock %}

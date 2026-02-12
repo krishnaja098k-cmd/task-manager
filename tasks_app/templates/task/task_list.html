@@ -1,0 +1,57 @@
+{% extends 'task/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Tasks for Project: "{{ project.name }}"</h2>
+
+    <div class="mb-3">
+        <a href="{% url 'task_create' project.id %}" class="btn btn-primary">Add New Task</a>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Back to Projects</a>
+    </div>
+
+    <!-- Filter / Search / Sort -->
+    <form method="get" class="mb-3 d-flex gap-2 flex-wrap">
+        <input type="text" name="search" placeholder="Search by title" class="form-control" style="max-width:200px;" value="{{ search }}">
+        <select name="status" class="form-control" style="max-width:150px;">
+            <option value="">All Status</option>
+            <option value="todo" {% if status == "todo" %}selected{% endif %}>Todo</option>
+            <option value="in_progress" {% if status == "in_progress" %}selected{% endif %}>In Progress</option>
+            <option value="done" {% if status == "done" %}selected{% endif %}>Done</option>
+        </select>
+        <select name="sort" class="form-control" style="max-width:150px;">
+            <option value="">Sort By</option>
+            <option value="due_date" {% if sort == "due_date" %}selected{% endif %}>Due Date</option>
+            <option value="created_at" {% if sort == "created_at" %}selected{% endif %}>Created At</option>
+        </select>
+        <button type="submit" class="btn btn-info">Apply</button>
+    </form>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Due Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td>{{ task.title }}</td>
+                <td>{{ task.get_status_display }}</td>
+                <td>{{ task.priority|default:"-" }}</td>
+                <td>{{ task.due_date|default:"-" }}</td>
+                <td>
+                    <a href="{% url 'task_edit' project.id task.id %}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{% url 'task_delete' project.id task.id %}" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center">No tasks found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

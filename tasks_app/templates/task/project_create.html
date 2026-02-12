@@ -1,0 +1,15 @@
+# views.py
+from django.shortcuts import render, redirect
+from .models import Project
+from .forms import ProjectForm
+
+def project_create(request):
+    if request.method == 'POST':
+        form = ProjectForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('project_list')
+    else:
+        form = ProjectForm()
+    return render(request, 'task/project_form.html', {'form': form})
+

@@ -1,0 +1,36 @@
+{% extends "task/base.html" %}
+
+{% block content %}
+<div class="card shadow-sm p-4 mt-4">
+    {% if project %}
+        <h2>Edit Project</h2>
+    {% else %}
+        <h2>Create New Project</h2>
+    {% endif %}
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="name" class="form-label">Project Name *</label>
+            <input type="text" class="form-control" id="name" name="name" 
+                   value="{{ project.name|default:'' }}" placeholder="Enter project name" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="4"
+                      placeholder="Enter project description">{{ project.description|default:'' }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            {% if project %}Update Project{% else %}Save Project{% endif %}
+        </button>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Back to Projects</a>
+    </form>
+</div>
+{% endblock %}
+
